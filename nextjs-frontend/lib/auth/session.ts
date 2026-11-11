@@ -12,9 +12,14 @@ export type AdminSession = {
 };
 
 function sessionSecret(): string {
-  const secret = process.env.ADMIN_SESSION_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const secret =
+    process.env.ADMIN_SESSION_SECRET ||
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!secret) {
-    throw new Error("Set ADMIN_SESSION_SECRET (or SUPABASE_SERVICE_ROLE_KEY) for admin sessions.");
+    throw new Error(
+      "Set ADMIN_SESSION_SECRET (or SUPABASE_SECRET_KEY / legacy SUPABASE_SERVICE_ROLE_KEY) for admin sessions.",
+    );
   }
   return secret;
 }

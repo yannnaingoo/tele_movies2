@@ -70,7 +70,7 @@ Videos are **not** included in the JSON backup — use DB dumps for full content
 - Password hashes in `admin_users` (migrations `009`+`010`; privileges in `029`).  
 - Session cookie signed with `ADMIN_SESSION_SECRET`.  
 - **First admin:** when the table is empty, `/admin/login` bootstraps a `superadmin` only if the submitted bootstrap secret matches `ADMIN_BOOTSTRAP_SECRET` or `ADMIN_SESSION_SECRET`. After one admin exists, create requires a signed-in session.  
-- Admin APIs call Supabase with **service role**. Never use the anon key for admin writes.  
+- Admin APIs call Supabase with the **secret key** (legacy name: service role). Never use the publishable/anon key for admin writes.
 - Activity may be written to `admin_logs`.
 
 ## Mobile admin

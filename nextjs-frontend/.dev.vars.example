@@ -1,3 +1,10 @@
 # Copied to .dev.vars for local `wrangler` / OpenNext preview.
 # Do not put production secrets here if this file is committed.
 NEXTJS_ENV=development
+# Runtime bindings for local preview. NEXT_PUBLIC_* values must also exist at
+# build time (Next.js inlines them) — keep them in .env.local for `next dev/build`.
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-publishable-key
+# Legacy alias: NEXT_PUBLIC_SUPABASE_ANON_KEY=your-legacy-anon-key
+SUPABASE_SECRET_KEY=sb_secret_your-secret-key
+# Legacy alias: SUPABASE_SERVICE_ROLE_KEY=your-legacy-service-role-key

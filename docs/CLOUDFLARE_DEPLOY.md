@@ -35,15 +35,17 @@ Set secrets from `nextjs-frontend/.env.example`. **Do not** set `SCRAPER_TRIGGER
 Cloudflare has **two** places for env vars:
 
 1. **Build variables** — used during `npm run cf:build` (needed for `NEXT_PUBLIC_*`).
-2. **Worker Runtime Variables / Secrets** — used when the site runs (needed for `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET`, `ADMIN_SESSION_SECRET`, `TELEGRAM_BOT_TOKEN`, SMTP, etc.).
+2. **Worker Runtime Variables / Secrets** — used when the site runs (needed for `SUPABASE_SECRET_KEY`, `CRON_SECRET`, `ADMIN_SESSION_SECRET`, `TELEGRAM_BOT_TOKEN`, SMTP, etc.).
 
-If you only set Build variables, the homepage shows “Supabase is not configured” and admin login fails (missing service role / false “table not ready”). Set **both**:
+If you only set Build variables, the homepage shows “Supabase is not configured” and admin login fails (missing secret key / false “table not ready”). Set **both**:
 
 | Variable | Build variables | Worker Runtime (Variables & Secrets) |
 |----------|-----------------|--------------------------------------|
 | `NEXT_PUBLIC_SUPABASE_URL` | Required | Required |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Required | Required |
-| `SUPABASE_SERVICE_ROLE_KEY` | Optional | **Required** (Secret) |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Required | Required |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Legacy alias (optional) | Legacy alias (optional) |
+| `SUPABASE_SECRET_KEY` | Optional | **Required** (Secret) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Legacy alias (optional) | Legacy alias (optional) |
 | `ADMIN_SESSION_SECRET` | Optional | **Required** (Secret) |
 | `CRON_SECRET` | Optional | **Required** (Secret) |
 | `TELEGRAM_BOT_TOKEN` | Optional | Required for Telegram |
@@ -52,11 +54,13 @@ Use deploy command `npx wrangler deploy --keep-vars` so dashboard secrets are no
 
 Required for production:
 
-- `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY`
+- `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` / `SUPABASE_SECRET_KEY`
 - `NEXT_PUBLIC_SITE_URL` / `TELEGRAM_SITE_URL` → `https://your-domain.com`
 - `ADMIN_SESSION_SECRET`
 - `TELEGRAM_BOT_TOKEN`
 - `CRON_SECRET` (also used by Worker scheduled handler)
+
+> Supabase legacy `anon` / `service_role` JWTs are being retired. Use the current **Publishable** and **Secret** keys from **Settings → API Keys**. The app still accepts the old variable names as fallbacks.
 
 ## Custom domain
 

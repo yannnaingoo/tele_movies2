@@ -9,7 +9,7 @@ export default async function Home() {
   if (!(await hasSupabaseConfigAsync())) {
     return (
       <main className="shell">
-        <DatabaseErrorBanner message="Supabase is not configured on this Worker. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in Cloudflare Worker Runtime Variables (and Build variables), then redeploy." />
+        <DatabaseErrorBanner message="Supabase is not configured on this Worker. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or the legacy NEXT_PUBLIC_SUPABASE_ANON_KEY) in Cloudflare Worker Runtime Variables (and Build variables), then redeploy." />
       </main>
     );
   }

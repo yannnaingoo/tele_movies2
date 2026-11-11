@@ -46,4 +46,4 @@ npm run dev -- --hostname 127.0.0.1 --port 3000
 - **DB:** Supabase (schema + privileges fully in repo migrations)  
 - **Scrape:** Next.js `lib/scraper/*`  
 
-Keep `SUPABASE_SERVICE_ROLE_KEY` and `ADMIN_*` secrets server-only (never `NEXT_PUBLIC_`).
+Keep `SUPABASE_SECRET_KEY` (legacy alias: `SUPABASE_SERVICE_ROLE_KEY`) and `ADMIN_*` secrets server-only (never `NEXT_PUBLIC_`).

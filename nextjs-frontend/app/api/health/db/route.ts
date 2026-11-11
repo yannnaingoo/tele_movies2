@@ -11,7 +11,9 @@ export const runtime = "nodejs";
 
 const WATCH_KEYS = [
   "NEXT_PUBLIC_SUPABASE_URL",
+  "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
   "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+  "SUPABASE_SECRET_KEY",
   "SUPABASE_SERVICE_ROLE_KEY",
   "ADMIN_SESSION_SECRET",
   "CRON_SECRET",
@@ -57,13 +59,16 @@ export async function GET() {
         configured: false,
         diagnostics,
         error:
-          "Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY. Set them in Coolify env, Cloudflare Worker Runtime Variables, or .env.local.",
+          "Missing Supabase URL or public key. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or the legacy NEXT_PUBLIC_SUPABASE_ANON_KEY) in Coolify env, Cloudflare Worker Runtime Variables, or .env.local.",
       },
       { status: 503 },
     );
   }
 
-  const hasService = diagnostics.processEnv.SUPABASE_SERVICE_ROLE_KEY ||
+  const hasService =
+    diagnostics.processEnv.SUPABASE_SECRET_KEY ||
+    diagnostics.cloudflareEnv.SUPABASE_SECRET_KEY ||
+    diagnostics.processEnv.SUPABASE_SERVICE_ROLE_KEY ||
     diagnostics.cloudflareEnv.SUPABASE_SERVICE_ROLE_KEY;
 
   try {

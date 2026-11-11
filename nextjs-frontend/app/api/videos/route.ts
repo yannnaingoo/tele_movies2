@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY on the Worker (Runtime Variables) and as Build variables.",
+          "Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or the legacy NEXT_PUBLIC_SUPABASE_ANON_KEY) on the Worker (Runtime Variables) and as Build variables.",
       },
       { status: 503 },
     );

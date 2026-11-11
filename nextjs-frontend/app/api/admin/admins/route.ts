@@ -10,7 +10,7 @@ import { adminCreateSchema, adminDeleteSchema, adminUpdateSchema } from "@/lib/v
 export const runtime = "nodejs";
 
 const SERVICE_ROLE_HINT =
-  "Set SUPABASE_SERVICE_ROLE_KEY as a server-only secret in Coolify (or Cloudflare Worker Runtime / .env.local).";
+  "Set SUPABASE_SECRET_KEY (or the legacy SUPABASE_SERVICE_ROLE_KEY) as a server-only secret in Coolify (or Cloudflare Worker Runtime / .env.local).";
 
 function secretsEqual(provided: string, expected: string): boolean {
   const a = Buffer.from(provided);

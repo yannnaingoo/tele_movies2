@@ -23,11 +23,13 @@ export function DatabaseErrorBanner({
       <p className="mt-2 text-xs text-rose-200/70">
         On Cloudflare: set{" "}
         <code className="text-rose-100">NEXT_PUBLIC_SUPABASE_URL</code>,{" "}
-        <code className="text-rose-100">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, and{" "}
-        <code className="text-rose-100">SUPABASE_SERVICE_ROLE_KEY</code> under Worker{" "}
+        <code className="text-rose-100">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code>, and{" "}
+        <code className="text-rose-100">SUPABASE_SECRET_KEY</code> under Worker{" "}
         <strong className="font-semibold text-rose-100">Settings → Variables and Secrets</strong>{" "}
         (Runtime), and also as Build variables for <code className="text-rose-100">NEXT_PUBLIC_*</code>.
-        Locally use <code className="text-rose-100">.env.local</code>.
+        Legacy names <code className="text-rose-100">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> and{" "}
+        <code className="text-rose-100">SUPABASE_SERVICE_ROLE_KEY</code> still work. Locally use{" "}
+        <code className="text-rose-100">.env.local</code>.
       </p>
     </section>
   );

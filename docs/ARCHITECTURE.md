@@ -73,7 +73,7 @@ Legacy python-scraper/ is optional local-only (not used in production).
 
 | Secret | Where it lives |
 |--------|----------------|
-| `SUPABASE_SERVICE_ROLE_KEY` | Next server + Python worker only |
+| `SUPABASE_SECRET_KEY` (legacy: `SUPABASE_SERVICE_ROLE_KEY`) | Next server + Python worker only |
 | `TELEGRAM_BOT_TOKEN` | Next (posting) + optionally worker |
 | `CRON_SECRET` | Next cron routes + Vercel/external cron |
 | `SCRAPER_TRIGGER_TOKEN` | Next → worker `/run` |

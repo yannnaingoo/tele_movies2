@@ -40,6 +40,10 @@ export function formatDataStoreError(error: unknown): string {
     return `${message}. Apply supabase/migrations/019_telegram_logs_and_link_health.sql`;
   }
 
+  if (/invalid api key|no api key found|expected 3 parts in jwt|jwt/i.test(message)) {
+    return `${message}. Check that NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY / SUPABASE_SECRET_KEY belong to this Supabase project (legacy anon/service_role names are also accepted).`;
+  }
+
   if (/permission denied for (table|relation)/i.test(message)) {
     return `${message}. Apply supabase/migrations/029_public_table_privileges.sql on this Supabase project.`;
   }

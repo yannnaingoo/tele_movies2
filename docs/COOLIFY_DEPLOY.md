@@ -48,8 +48,10 @@ Root `package.json` exists so Nixpacks can detect Node even if Base Directory is
 |----------|------------|---------|
 | `NODE_ENV` | **Off** (runtime only) — or use `development` at build | `production` |
 | `NEXT_PUBLIC_SUPABASE_URL` | **On** | **On** |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | **On** | **On** |
-| `SUPABASE_SERVICE_ROLE_KEY` | Off (runtime only) | **On** |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | **On** | **On** |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Legacy alias (optional) | Legacy alias (optional) |
+| `SUPABASE_SECRET_KEY` | Off (runtime only) | **On** |
+| `SUPABASE_SERVICE_ROLE_KEY` | Legacy alias (optional) | Legacy alias (optional) |
 | `ADMIN_SESSION_SECRET` | Off (runtime only) | **On** |
 
 Coolify warns when `NODE_ENV=production` is available at build time — it skips devDependencies (`typescript`, etc.) and can break `next build`.
@@ -63,7 +65,8 @@ If the build dies at **“Collecting page data”** with exit code **255**, incr
 | Variable | Required |
 |----------|----------|
 | `NEXT_PUBLIC_SUPABASE_URL` | Yes |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Legacy alias (optional) |
 | `NEXT_PUBLIC_SITE_URL` | Yes — `https://your-coolify-domain` (use `http://…` for sslip.io HTTP previews) |
 | `ADMIN_COOKIE_SECURE` | Optional — `false` forces non-Secure cookies on HTTP; `true` forces Secure |
 
@@ -71,7 +74,8 @@ If the build dies at **“Collecting page data”** with exit code **255**, incr
 
 | Variable | Required |
 |----------|----------|
-| `SUPABASE_SERVICE_ROLE_KEY` | Yes — admin + scrapers + writes |
+| `SUPABASE_SECRET_KEY` | Yes — admin + scrapers + writes |
+| `SUPABASE_SERVICE_ROLE_KEY` | Legacy alias (optional) |
 | `ADMIN_SESSION_SECRET` | Yes — session HMAC + default bootstrap gate |
 | `ADMIN_BOOTSTRAP_SECRET` | Optional — if set, first-admin form must use this instead of session secret |
 | `CRON_SECRET` | Yes if you call cron routes |

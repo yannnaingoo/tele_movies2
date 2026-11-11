@@ -26,7 +26,7 @@ export async function GET() {
     configError =
       error instanceof Error
         ? error.message
-        : "Database unavailable. Check SUPABASE_SERVICE_ROLE_KEY and that migrations 009–011 and 029 are applied.";
+        : "Database unavailable. Check SUPABASE_SECRET_KEY (or legacy SUPABASE_SERVICE_ROLE_KEY) and that migrations 009–011 and 029 are applied.";
   }
 
   const session = await getCurrentAdmin();

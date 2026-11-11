@@ -2,43 +2,44 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { createClient as createSupabaseJsClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import {
+  SUPABASE_PUBLIC_KEY_ENV_NAMES,
+  SUPABASE_SECRET_KEY_ENV_NAMES,
+  SUPABASE_URL_ENV_NAMES,
   isPlaceholderKey,
   isPlaceholderSupabaseUrl,
-  resolveServerEnv,
+  readFirstProcessEnv,
+  resolveFirstServerEnv,
 } from "@/lib/env/server";
 
-function readEnv(name: string): string | undefined {
-  const fromProcess = process.env[name]?.trim();
-  return fromProcess || undefined;
+function isConfigured(url: string | undefined, key: string | undefined): boolean {
+  return Boolean(url && key && !isPlaceholderSupabaseUrl(url) && !isPlaceholderKey(key));
 }
 
-export const hasSupabaseConfig = () => {
-  const url = readEnv("NEXT_PUBLIC_SUPABASE_URL");
-  const anon = readEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY");
-  return Boolean(url && anon && !isPlaceholderSupabaseUrl(url) && !isPlaceholderKey(anon));
-};
+export const hasSupabaseConfig = () =>
+  isConfigured(
+    readFirstProcessEnv(SUPABASE_URL_ENV_NAMES),
+    readFirstProcessEnv(SUPABASE_PUBLIC_KEY_ENV_NAMES),
+  );
 
 /** Async check that also reads Cloudflare Worker bindings. */
 export async function hasSupabaseConfigAsync(): Promise<boolean> {
   if (hasSupabaseConfig()) return true;
-  const url = await resolveServerEnv("NEXT_PUBLIC_SUPABASE_URL");
-  const anon = await resolveServerEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY");
-  return Boolean(url && anon && !isPlaceholderSupabaseUrl(url) && !isPlaceholderKey(anon));
+  const url = await resolveFirstServerEnv(SUPABASE_URL_ENV_NAMES);
+  const key = await resolveFirstServerEnv(SUPABASE_PUBLIC_KEY_ENV_NAMES);
+  return isConfigured(url, key);
 }
 
 export async function createClient() {
-  const url =
-    (await resolveServerEnv("NEXT_PUBLIC_SUPABASE_URL")) || readEnv("NEXT_PUBLIC_SUPABASE_URL");
-  const anon =
-    (await resolveServerEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY")) ||
-    readEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY");
-  if (!url || !anon || isPlaceholderSupabaseUrl(url) || isPlaceholderKey(anon)) {
+  const url = await resolveFirstServerEnv(SUPABASE_URL_ENV_NAMES);
+  const key = await resolveFirstServerEnv(SUPABASE_PUBLIC_KEY_ENV_NAMES);
+  if (!isConfigured(url, key)) {
     throw new Error(
-      "Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (Coolify env or .env.local).",
+      "Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY " +
+        "(or the legacy NEXT_PUBLIC_SUPABASE_ANON_KEY) in Coolify env, Cloudflare Worker Runtime Variables, or .env.local.",
     );
   }
   const cookieStore = await cookies();
-  return createServerClient(url, anon, {
+  return createServerClient(url!, key!, {
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (items: { name: string; value: string; options: CookieOptions }[]) => {
@@ -52,15 +53,14 @@ export async function createClient() {
   });
 }
 
-/** Bypasses RLS for trusted server-side admin routes. Never use the anon key here. */
+/** Bypasses RLS for trusted server-side admin routes. Never use the publishable/anon key here. */
 export async function createServiceClient() {
-  const url =
-    (await resolveServerEnv("NEXT_PUBLIC_SUPABASE_URL")) || readEnv("NEXT_PUBLIC_SUPABASE_URL");
-  const key =
-    (await resolveServerEnv("SUPABASE_SERVICE_ROLE_KEY")) || readEnv("SUPABASE_SERVICE_ROLE_KEY");
+  const url = await resolveFirstServerEnv(SUPABASE_URL_ENV_NAMES);
+  const key = await resolveFirstServerEnv(SUPABASE_SECRET_KEY_ENV_NAMES);
   if (!url || isPlaceholderSupabaseUrl(url) || !key || isPlaceholderKey(key)) {
     throw new Error(
-      "SUPABASE_SERVICE_ROLE_KEY is missing at runtime. Set it as a server-only secret in Coolify (or Cloudflare Worker Runtime Secrets / .env.local). Never expose it as NEXT_PUBLIC_*.",
+      "SUPABASE_SECRET_KEY is missing at runtime. Set it (or the legacy SUPABASE_SERVICE_ROLE_KEY) as a " +
+        "server-only secret in Coolify, Cloudflare Worker Runtime Secrets, or .env.local. Never expose it as NEXT_PUBLIC_*.",
     );
   }
   return createSupabaseJsClient(url, key, {
@@ -69,8 +69,8 @@ export async function createServiceClient() {
 }
 
 /**
- * Admin/data APIs must use the service role so inserts (e.g. first admin) bypass RLS.
- * Do not fall back to the anon client — that causes "violates row-level security policy".
+ * Admin/data APIs must use the secret key so inserts (e.g. first admin) bypass RLS.
+ * Do not fall back to the publishable/anon client — that causes "violates row-level security policy".
  */
 export async function createAdminDataClient() {
   return createServiceClient();
