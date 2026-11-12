@@ -3,7 +3,7 @@
 export const DEFAULT_AD_DOMAIN = "default";
 
 /** Built-in hosts shown in Admin → Ads even before any slots exist. */
-export const KNOWN_AD_DOMAINS = ["sithuvps.store", "zenlamtuang.store"] as const;
+export const KNOWN_AD_DOMAINS = ["zenlamtuang.store", "myanallcar.online"] as const;
 
 function firstHost(raw?: string | null): string | null {
   if (!raw?.trim()) return null;

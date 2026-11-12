@@ -100,7 +100,36 @@ Rules:
 | 0 | Anyone with the bootstrap secret (one-time window) |
 | ≥ 1 | Signed-in admin session only |
 
-## 5. Smoke checks
+## 5. Cloudflare DNS + TLS
+
+Coolify/Traefik already terminates TLS and obtains Let's Encrypt certificates for
+the app domains, so the origin must be reached over HTTPS.
+
+| Setting | Value | Why |
+|---------|-------|-----|
+| `A` record → server IP | **DNS only** (grey cloud) *or* proxied + Full (strict) | Let's Encrypt HTTP-01 needs to reach `/.well-known/acme-challenge/` on port 80 |
+| SSL/TLS → Encryption mode | **Full (strict)** when proxied | Origin has a valid LE cert; Flexible makes Cloudflare talk plain HTTP to Traefik, which redirects to HTTPS → `ERR_TOO_MANY_REDIRECTS` |
+
+### Adding a second domain (alias)
+
+1. Add the new `A` records (apex + `www`) in that zone's Cloudflare DNS.
+2. In Coolify → application → **Configuration → Domains**, append the new hosts to the
+   existing comma-separated list, keeping the primary domain **first**:
+   ```
+   https://zenlamtuang.store,https://www.zenlamtuang.store,https://myanallcar.online,https://www.myanallcar.online
+   ```
+3. **Redeploy** — Coolify only regenerates the Traefik routers (and requests the new
+   Let's Encrypt certificates) on deploy. Traefik will add `myanallcar.online` and
+   `www.myanallcar.online` to `acme.json` automatically.
+4. Keep `redirect = non-www` so each `www.<domain>` redirects to its own apex.
+   The app's canonical URL stays `NEXT_PUBLIC_SITE_URL` (the primary domain).
+
+Symptom of a wrong mode: every URL through Cloudflare returns `302` to itself
+(`curl -I https://DOMAIN/` → `location: https://DOMAIN/`), while hitting the
+origin directly with `curl -k --resolve DOMAIN:443:SERVER_IP https://DOMAIN/`
+returns `200`.
+
+## 6. Smoke checks
 
 | Check | Expect |
 |-------|--------|
@@ -109,7 +138,7 @@ Rules:
 | `/admin/login` | Bootstrap or sign-in works |
 | Admin → Videos | Lists (may be empty) |
 
-## 6. Cloning again (checklist)
+## 7. Cloning again (checklist)
 
 1. New domain + new Coolify app  
 2. New Supabase project  

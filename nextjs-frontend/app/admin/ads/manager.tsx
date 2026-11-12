@@ -90,7 +90,7 @@ export default function AdsManager() {
   function addDomain() {
     const key = normalizeAdDomainKey(newDomain);
     if (key === DEFAULT_AD_DOMAIN || !isAdDomainKey(key)) {
-      toast.error("Enter a hostname like sithuvps.store (no www or port).");
+      toast.error("Enter a hostname like zenlamtuang.store (no www or port).");
       return;
     }
     setDomains((current) => mergeAdDomainList(current, [key]));

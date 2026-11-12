@@ -14,8 +14,8 @@ function envUrl(name: string): string | null {
  * `www.` is stripped before lookup.
  */
 const DOMAIN_SMARTLINK_ENV: Record<string, string> = {
-  "sithuvps.store": "NEXT_PUBLIC_ADSTERRA_SMARTLINK_SITHUVPS",
   "zenlamtuang.store": "NEXT_PUBLIC_ADSTERRA_SMARTLINK_ZENLAMTUANG",
+  "myanallcar.online": "NEXT_PUBLIC_ADSTERRA_SMARTLINK_MYANALLCAR",
 };
 
 export function resolveDownloadSmartlink(hostname?: string | null): string | null {

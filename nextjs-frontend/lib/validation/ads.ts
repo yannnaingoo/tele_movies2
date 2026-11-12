@@ -25,7 +25,7 @@ export const adSlotSchema = z
       .optional()
       .transform((value) => normalizeAdDomainKey(value))
       .refine((value) => value === DEFAULT_AD_DOMAIN || isAdDomainKey(value), {
-        message: "Domain must be 'default' or a hostname like sithuvps.store.",
+        message: "Domain must be 'default' or a hostname like zenlamtuang.store.",
       }),
   })
   .superRefine(({ code, placement }, ctx) => {
